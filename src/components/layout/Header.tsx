@@ -34,7 +34,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border">
       <nav
-        className="container flex items-center justify-between md:-mb-5"
+        className=" h-20 sm:h-32 container flex items-center justify-between md:-mb-5"
         aria-label="Global"
       >
         <div className="flex flex-1 items-center min-w-0">
@@ -47,22 +47,22 @@ export function Header() {
               <img
                 src={logo}
                 alt="Mavens Solution logo"
-                className="h-20 w-auto sm:h-28 sm:w-28 md:h-32 md:w-32 rounded-lg object-contain block"
+                className="h-24 w-auto sm:h-28 sm:w-28 md:h-32 md:w-32 rounded-lg object-contain block"
               />
             </div>
 
             <div className="flex flex-col justify-center items-center min-w-0 md:-ml-2">
-              <span className="font-heading font-bold text-lg sm:text-2xl md:text-3xl text-foreground truncate">
+              <span className="font-heading font-bold text-[1.4rem] sm:text-2xl md:text-3xl text-foreground truncate">
                 Mavens
               </span>
-              <span className="text-[hsl(159.88deg_83.92%_39.02%)] text-center hidden sm:block">
+              <span className="text-[hsl(159.88deg_83.92%_39.02%)] text-center hidden sm:block tracking-[0.25em] text-sm">
                 Solution
               </span>
             </div>
           </a>
         </div>
 
-        <div className="hidden md:flex md:gap-x-8">
+        <div className="hidden lg:flex md:gap-x-8">
           {navigation.map((item) => (
             <button
               key={item.name}
@@ -78,11 +78,11 @@ export function Header() {
           <Button
             variant="nav-cta"
             size="sm"
-            className="md:size-default py-6 px-4 text-lg"
+            className="md:size-default  text-lg sm:py-6 sm:px-4"
             onClick={() => scrollToSection("#contact")}
           >
             <span className="hidden sm:block ">Book a Strategy Call</span>
-            <span className="sm:hidden">Contact</span>
+            <span className="sm:hidden py-4 px-2 text-base">Contact</span>
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
