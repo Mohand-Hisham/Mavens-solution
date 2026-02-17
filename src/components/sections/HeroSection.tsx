@@ -84,7 +84,7 @@ export function HeroSection() {
             <div className="flex flex-col items-center rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 p-6 backdrop-blur">
               <Users className="h-8 w-8 text-accent" />
               <span className="mt-4 text-3xl font-bold text-primary-foreground">
-                10+
+                30+
               </span>
               <span className="mt-1 text-sm text-primary-foreground/60">
                 Partner Companies

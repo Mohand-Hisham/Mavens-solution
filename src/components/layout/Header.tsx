@@ -34,7 +34,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border">
       <nav
-        className="container flex items-center justify-between -mb-5"
+        className="container flex items-center justify-between md:-mb-5"
         aria-label="Global"
       >
         <div className="flex flex-1 items-center min-w-0">
@@ -51,11 +51,13 @@ export function Header() {
               />
             </div>
 
-            <div className="flex flex-col justify-center items-start min-w-0">
+            <div className="flex flex-col justify-center items-center min-w-0 md:-ml-2">
               <span className="font-heading font-bold text-lg sm:text-2xl md:text-3xl text-foreground truncate">
                 Mavens
               </span>
-              {/* <span>Solution</span> */}
+              <span className="text-[hsl(159.88deg_83.92%_39.02%)] text-center hidden sm:block">
+                Solution
+              </span>
             </div>
           </a>
         </div>
