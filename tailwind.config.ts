@@ -1,128 +1,24 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
-  prefix: "",
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
-      fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        heading: ["Inter", "system-ui", "sans-serif"],
-      },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        success: {
-          DEFAULT: "hsl(var(--success))",
-          foreground: "hsl(var(--success-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        navy: {
-          50: "hsl(var(--navy-50))",
-          100: "hsl(var(--navy-100))",
-          200: "hsl(var(--navy-200))",
-          300: "hsl(var(--navy-300))",
-          400: "hsl(var(--navy-400))",
-          500: "hsl(var(--navy-500))",
-          600: "hsl(var(--navy-600))",
-          700: "hsl(var(--navy-700))",
-          800: "hsl(var(--navy-800))",
-          900: "hsl(var(--navy-900))",
-        },
-        emerald: {
-          50: "hsl(var(--emerald-50))",
-          100: "hsl(var(--emerald-100))",
-          200: "hsl(var(--emerald-200))",
-          300: "hsl(var(--emerald-300))",
-          400: "hsl(var(--emerald-400))",
-          500: "hsl(var(--emerald-500))",
-          600: "hsl(var(--emerald-600))",
-          700: "hsl(var(--emerald-700))",
-          800: "hsl(var(--emerald-800))",
-          900: "hsl(var(--emerald-900))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
+        // Taken from the logo: the roof, the M and the chimney.
+        roof: { DEFAULT: "#034b45", light: "#0b625a" },
+        navy: "#02103a",
+        chimney: { DEFAULT: "#17803a", bright: "#7be495" },
+        frost: "#e9f3ee",
+        line: "#c9dbd2",
+        alert: "#b42318",
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
+      fontFamily: { sans: ['"Archivo Variable"', "system-ui", "sans-serif"] },
+      maxWidth: { page: "76rem" },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(20px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
-        },
+        booked: { from: { opacity: "0", transform: "translateY(-10px)" } },
       },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-up": "fade-up 0.6s ease-out forwards",
-        "fade-in": "fade-in 0.5s ease-out forwards",
-      },
-      boxShadow: {
-        glow: "0 0 40px hsl(160 84% 39% / 0.15)",
-      },
+      animation: { booked: "booked .45s cubic-bezier(.2,.8,.3,1) backwards" },
     },
   },
-  plugins: [require("tailwindcss-animate")],
 } satisfies Config;

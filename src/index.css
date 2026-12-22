@@ -2,213 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Mavens Solution Design System - Professional B2B Corporate */
-
 @layer base {
-  :root {
-    /* Deep Navy Blue Primary */
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    /* Deep Navy - Primary Brand */
-    --primary: 222 47% 11%;
-    --primary-foreground: 210 40% 98%;
-
-    /* Light Gray - Secondary */
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-
-    --muted: 210 40% 94%;
-    --muted-foreground: 215 16% 47%;
-
-    /* Emerald Green - Accent */
-    --accent: 160 84% 39%;
-    --accent-foreground: 0 0% 100%;
-
-    /* Emerald for success states */
-    --success: 160 84% 39%;
-    --success-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 160 84% 39%;
-
-    --radius: 0.5rem;
-
-    /* Custom tokens */
-    --navy-50: 214 47% 97%;
-    --navy-100: 214 41% 94%;
-    --navy-200: 214 35% 87%;
-    --navy-300: 213 32% 76%;
-    --navy-400: 215 28% 60%;
-    --navy-500: 217 26% 46%;
-    --navy-600: 219 32% 36%;
-    --navy-700: 221 39% 27%;
-    --navy-800: 222 47% 20%;
-    --navy-900: 222 47% 11%;
-
-    --emerald-50: 152 81% 96%;
-    --emerald-100: 149 80% 90%;
-    --emerald-200: 152 76% 80%;
-    --emerald-300: 156 72% 67%;
-    --emerald-400: 158 64% 52%;
-    --emerald-500: 160 84% 39%;
-    --emerald-600: 161 94% 30%;
-    --emerald-700: 163 94% 24%;
-    --emerald-800: 163 88% 20%;
-    --emerald-900: 164 86% 16%;
-
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(221 39% 27%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(158 64% 52%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(210 40% 96%) 100%);
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1), 0 2px 4px -2px hsl(222 47% 11% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -4px hsl(222 47% 11% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(222 47% 11% / 0.1), 0 8px 10px -6px hsl(222 47% 11% / 0.1);
-    --shadow-glow: 0 0 40px hsl(160 84% 39% / 0.15);
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-
-  .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
-
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 160 84% 39%;
-    --accent-foreground: 0 0% 100%;
-
-    --success: 160 84% 39%;
-    --success-foreground: 0 0% 100%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 160 84% 39%;
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-navy antialiased;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-tight;
+  h1,
+  h2 {
+    font-stretch: 112%;
+    @apply text-balance font-bold leading-[1.05] tracking-tight;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-chimney;
+  }
+  .on-dark :focus-visible {
+    @apply outline-chimney-bright;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-accent);
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
-
-  .bg-hero-gradient {
-    background-image: var(--gradient-hero);
+  .title {
+    @apply text-[clamp(2rem,4.5vw,3.25rem)];
   }
-
-  .bg-accent-gradient {
-    background-image: var(--gradient-accent);
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 font-semibold transition-colors disabled:opacity-60;
   }
-
-  .bg-subtle-gradient {
-    background-image: var(--gradient-subtle);
+  .btn-main {
+    @apply bg-chimney text-white hover:bg-navy;
   }
-
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
+  .btn-bright {
+    @apply bg-chimney-bright text-navy hover:bg-white;
   }
-
-  .animate-fade-up {
-    animation: fade-up 0.6s ease-out forwards;
+  .field {
+    @apply min-h-12 w-full rounded-lg border border-[#8fa39a] bg-white px-4 py-3 text-base text-navy outline-none focus:border-roof focus:ring-2 focus:ring-roof/25 aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/20;
   }
+}
 
-  .animate-fade-in {
-    animation: fade-in 0.5s ease-out forwards;
-  }
-
-  .animate-slide-in {
-    animation: slide-in 0.5s ease-out forwards;
-  }
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes slide-in {
-    from {
-      opacity: 0;
-      transform: translateX(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
   }
 }
