@@ -2,6 +2,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Contact } from "@/components/Contact";
 import { estimate } from "@/lib/estimate";
+import { sendLead } from "@/lib/sendLead";
+import { cleanLead } from "../supabase/functions/send-contact-email/lead";
 
 const type = (label: RegExp, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
@@ -32,7 +34,7 @@ describe("contact form", () => {
   });
 
   it("sends the request and confirms it", async () => {
-    const fetch = vi.fn().mockResolvedValue({ ok: true });
+    const fetch = vi.fn().mockResolvedValue(Response.json({ success: true }));
     vi.stubGlobal("fetch", fetch);
     render(<Contact note="About 12 appointments" />);
     fill();
@@ -41,7 +43,6 @@ describe("contact form", () => {
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({
       company: "Rivera Roofing",
       message: "About 12 appointments",
-      website: "",
     });
   });
 
@@ -52,6 +53,30 @@ describe("contact form", () => {
     send();
     await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
     expect((screen.getByLabelText(/company/i) as HTMLInputElement).value).toBe("Rivera Roofing");
+  });
+});
+
+describe("sendLead", () => {
+  const lead = cleanLead({ firstName: "Sam", company: "Rivera Roofing", trade: "Roofing", area: "Dallas", message: "Call me" });
+
+  it("puts the trade and the area in the message, where every version of the function reads them", async () => {
+    const fetch = vi.fn().mockResolvedValue(Response.json({ success: true }));
+    vi.stubGlobal("fetch", fetch);
+    await sendLead({ ...lead, website: "" });
+    expect(JSON.parse(fetch.mock.calls[0][1].body).message).toBe("Trade: Roofing. Service area: Dallas.\n\nCall me");
+  });
+
+  it("notices an email that failed behind a success answer", async () => {
+    const answer = { success: true, data: { data: null, error: { message: "Invalid API key" } } };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(answer)));
+    await expect(sendLead({ ...lead, website: "" })).rejects.toThrow("could not be sent");
+  });
+
+  it("sends nothing for a bot", async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    await sendLead({ ...lead, website: "https://spam.example" });
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
 
